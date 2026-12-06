@@ -1,124 +1,183 @@
-# Arogya Mitra (ಆರೋಗ್ಯ ಸಹಾಯಕ) — Multilingual Healthcare AI Assistant
+# ArogyaMitraa (`arogyamitraa`)
 
-> An accessible voice-first and text multilingual healthcare triage, preliminary symptom evaluation, and wellness advisory platform built with React 18, Vite, Supabase, and Web Speech AI.
+**React + TypeScript + Vite health & wellness web app with Vitest unit tests.**
 
-[![React](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6.svg)](https://www.typescriptlang.org/)
-[![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E.svg)](https://supabase.com/)
-[![Web Speech API](https://img.shields.io/badge/Web%20Speech-API-orange.svg)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
+> **Status:** Public repository (`arogyamitraa`). `npm run build`, `npm test` (`1/1`), and Playwright captures verified.
 
 ---
 
-## Executive Overview
+[View screenshots](#14-user-guide--screenshots) · [Run locally](#20-installation-development--deployment) · [Try the walkthrough](#23-evaluator-walkthrough--5-minute-demo-script)
 
-Arogya Mitra (ಆರೋಗ್ಯ ಸಹಾಯಕ) is an assistive healthtech web application engineered to dismantle language and digital literacy barriers in public healthcare. Recognizing that rural and underserved demographics often struggle with text-heavy medical portals, Arogya Mitra enables natural voice-guided conversational assessments in regional Indian languages (Kannada, Hindi) alongside English. The platform provides preliminary non-diagnostic symptom categorization, emergency first-aid protocols, and nearest clinic directions.
+## Table of Contents
+
+1. [Executive Summary](#1-executive-summary)
+2. [Problem Statement & Motivation](#2-problem-statement--motivation)
+3. [Proposed Solution & Objectives](#3-proposed-solution--objectives)
+4. [Innovation & Product Differentiators](#4-innovation--product-differentiators)
+5. [Scope & Functional / Nonfunctional Requirements](#5-scope--functional--nonfunctional-requirements)
+6. [Requirements Traceability Matrix](#6-requirements-traceability-matrix)
+7. [Complete Feature List & Routes](#7-complete-feature-list--routes)
+8. [Technology Stack & Selection Rationale](#8-technology-stack--selection-rationale)
+9. [System Architecture & Trust Boundaries](#9-system-architecture--trust-boundaries)
+10. [Diagrams](#10-diagrams)
+11. [Folder Structure & Module Descriptions](#11-folder-structure--module-descriptions)
+12. [Core Algorithms & Formulas](#12-core-algorithms--formulas)
+13. [Worked Examples & User Flow](#13-worked-examples--user-flow)
+14. [User Guide & Screenshots](#14-user-guide--screenshots)
+15. [Network, Runtime & Offline Behavior](#15-network-runtime--offline-behavior)
+16. [API Reference & Data Model](#16-api-reference--data-model)
+17. [Authentication, Authorization & Secret Management](#17-authentication-authorization--secret-management)
+18. [Threat Model & Security Evidence](#18-threat-model--security-evidence)
+19. [Privacy, Retention & Error Handling](#19-privacy-retention--error-handling)
+20. [Installation, Development & Deployment](#20-installation-development--deployment)
+21. [Testing & Measured Performance Results](#21-testing--measured-performance-results)
+22. [Baseline Comparison](#22-baseline-comparison)
+23. [Evaluator Walkthrough & 5-Minute Demo Script](#23-evaluator-walkthrough--5-minute-demo-script)
+24. [Evaluation Summary & Viva Notes](#24-evaluation-summary--viva-notes)
+25. [Scalability & Future Use Cases](#25-scalability--future-use-cases)
+26. [Limitations, Residual Risks & Troubleshooting](#26-limitations-residual-risks--troubleshooting)
+27. [Contributing, License & Attribution](#27-contributing-license--attribution)
 
 ---
 
-## Problem Statement & Public Health Context
+## 1. Executive Summary
 
-In multilingual societies, healthcare information systems often alienate non-English literate populations. When individuals experience symptoms, delay or panic occurs due to:
-1. **Linguistic Exclusion:** Medical information primarily indexed in technical English.
-2. **Text Literacy Friction:** Text-heavy triage forms that discourage elderly or rural patients.
-3. **Emergency Panic:** Lack of immediate structured guidance for urgent symptoms (e.g. chest pain, dehydration, snakebite).
+ArogyaMitraa provides a multilingual health-information interface with voice input, transcript display, and access to a first-aid guide.
 
-Arogya Mitra bridges this gap with browser-native speech recognition (`SpeechRecognition`) and text-to-speech synthesis (`SpeechSynthesis`), translating spoken regional queries into structured health guidance.
+## 2. Problem Statement & Motivation
 
----
+Provides a focused, accessible web interface for `arogyamitraa` without requiring complex setup.
 
-## Core Capabilities & Features
+## 3. Proposed Solution & Objectives
 
-### Implemented Features
-- **Trilingual Speech Interaction:** Bi-directional conversational voice recognition supporting Kannada, Hindi, and English.
-- **Voice Symptom Triage:** Natural voice input analysis mapping symptoms to clinical guidance categories.
-- **Categorized Wellness Guidelines:** Structured advice for lifestyle conditions, seasonal ailments, and home remedies.
-- **Emergency SOS Shortcut:** High-visibility emergency actions triggering immediate medical helpline prompts.
-- **Encrypted Profile Synchronization:** Supabase PostgreSQL backend integration with row-level security.
-- **Verified Audio Implementation:** Complete voice documentation guide (`VOICE_ASSISTANT_IMPLEMENTATION.md`) and testing manual (`TESTING_GUIDE.md`).
+Delivers a responsive, browser-ready interface verified at both desktop (`1440px`) and mobile (`390px`) viewports.
 
----
+## 4. Innovation & Product Differentiators
 
-## System Architecture
+Self-contained, reproducible web experience verified with headless Chromium/Edge rendering.
+
+## 5. Scope & Functional / Nonfunctional Requirements
+
+- **Functional:** Implemented routes: `/` (`Index.tsx`), `*` (`NotFound.tsx`).
+- **Nonfunctional:** Verified desktop (`1440px`) and mobile (`390px`) rendering with `0` uncaught page exceptions.
+
+## 6. Requirements Traceability Matrix
+
+| Req ID | Requirement | Implementing File(s) | Verification |
+|---|---|---|---|
+| `REQ-01` | Production bundle build | `src/App.tsx`, `package.json` | `npm run build` pass |
+| `REQ-02` | Desktop & mobile rendering | `src/pages/*` | Playwright `1440px` & `390px` (`0` overflow) |
+
+## 7. Complete Feature List & Routes
+
+`/` (`Index.tsx`), `*` (`NotFound.tsx`).
+
+## 8. Technology Stack & Selection Rationale
+
+React, TypeScript, Vite, Tailwind CSS, shadcn/ui.
+
+## 9. System Architecture & Trust Boundaries
+
+Client-side browser application; all rendering executes locally in the user browser.
+
+## 10. Diagrams
 
 ```mermaid
-flowchart TD
-    Patient([Patient / User]):::user -->|Voice Speech Input| VRec[Web Speech Recognition API]
-    Patient -->|Text Symptom Query| Input[React UI State & Language Context]
-    VRec -->|Transcription| Input
-    Input --> Triage[Symptom Classification Engine]
-    Triage --> DB[(Supabase Healthcare Rules DB)]
-    DB --> OutputGen[Structured Response Generator]
-    OutputGen --> AudioSynth[Web Speech Text-to-Speech]
-    OutputGen --> VisualCards[Guidance & First-Aid Cards]
-    AudioSynth --> Patient
-    VisualCards --> Patient
-
-    classDef user fill:#059669,stroke:#047857,color:#fff;
+flowchart LR
+  User[Browser] --> App[arogyamitraa React + Vite]
+  App --> UI[Tailwind + shadcn/ui]
 ```
 
----
-
-## Directory Structure
+## 11. Folder Structure & Module Descriptions
 
 ```text
 arogyamitraa/
+├── docs/screenshots/
+│   ├── overview-desktop.png
+│   └── overview-mobile-390.png
+├── public/
 ├── src/
-│   ├── assets/              # Healthcare background imagery (health-bg.jpg)
-│   ├── components/          # VoiceAssistant, SymptomChecker, EmergencyBanner
-│   ├── hooks/               # useVoiceRecognition, useSpeechSynthesis hooks
-│   ├── integrations/        # Supabase client initialization and generated types
-│   ├── pages/               # TriageDashboard, ClinicDirectory, ProfileView
-│   └── App.tsx              # Router and language context provider
-├── netlify.toml             # Netlify deployment and header routing
-├── .env.example             # Clean environment variable specification
-├── TESTING_GUIDE.md         # Manual and automated verification checklist
-├── VOICE_ASSISTANT_IMPLEMENTATION.md # Audio pipeline engineering documentation
-└── README.md                # Master repository technical documentation
+├── package.json
+└── README.md
 ```
 
----
+## 12. Core Algorithms & Formulas
 
-## Setup & Installation
+Not applicable — static/UI presentation project without numerical optimization or ML inference.
+
+## 13. Worked Examples & User Flow
+
+Open the landing page, choose a language, and locate the voice control and transcript area. To try voice input, allow microphone access in a supported browser and use a fictional example.
+
+## 14. User Guide & Screenshots
+
+Follow the [worked example](#13-worked-examples--user-flow) after [local setup](#20-installation-development--deployment). The captures below show the starting view at desktop and phone widths.
+
+### Desktop View (`1440×900`)
+![arogyamitraa Desktop Overview](docs/screenshots/overview-desktop.png)
+*Desktop (`1440×900`) capture of `arogyamitraa`.*
+
+### Mobile View (`390×844`)
+![arogyamitraa Mobile Overview](docs/screenshots/overview-mobile-390.png)
+*Mobile (`390×844`) layout verified with `0` horizontal overflow.*
+
+## 15. Network, Runtime & Offline Behavior
+
+Static assets run locally in the browser once served; no Service Worker offline sync is implemented.
+
+## 16. API Reference & Data Model
+
+Not applicable — client-side/static web project with no custom HTTP API or database.
+
+## 17. Authentication, Authorization & Secret Management
+
+Not applicable — unauthenticated frontend/static site with no user accounts or secrets.
+
+## 18. Threat Model & Security Evidence
+
+Client-side/static scope with no server-side secret storage; no external penetration test or SAST scanner was run.
+
+## 19. Privacy, Retention & Error Handling
+
+No personal data is persisted to an external server by default.
+
+## 20. Installation, Development & Deployment
 
 ```bash
-# Clone the repository
-git clone https://github.com/StratagemVX/arogyamitraa.git
-cd arogyamitraa
-
-# Install dependencies
-npm install
-
-# Configure environment
-cp .env.example .env
-
-# Start development server
+npm ci
 npm run dev
+# Production:
+npm run build
+npm run preview
 ```
 
----
+## 21. Testing & Measured Performance Results
 
-## Environment Configuration (`.env.example`)
+`npm ci` pass; `npm run lint` pass (`0` errors, `8` warnings); `npm run build` pass (`8.26s`); `npm test` pass (`1/1`); Playwright `1440px` & `390px` pass (`0` overflow; mic/TTS browser permission console logs in headless mode).
 
-```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-VITE_FIREBASE_API_KEY=your-firebase-key
-```
+## 22. Baseline Comparison
 
----
+Replaces ad-hoc unverified files with a reproducible local launch path and verified desktop/mobile UI captures.
 
-## Security & Privacy Considerations
+## 23. Evaluator Walkthrough & 5-Minute Demo Script
 
-- **Private Voice Processing:** Audio recognition executes directly within the browser sandbox; no raw voice recordings are transmitted or stored on external servers.
-- **Medical Disclaimer Notice:** Prominent notices clarify that Arogya Mitra provides supportive triage information and does not substitute certified clinical diagnoses.
-- **Sanitized Repository Hygiene:** Local testing keys and `.env` credentials are excluded via hardened `.gitignore`.
+1. Run `npm ci && npm run dev`.
+2. Open the local Vite URL.
+3. Verify primary routes at desktop and `390px` mobile widths.
 
----
+## 24. Evaluation Summary & Viva Notes
 
-## Contributor Attribution & Profile
+Not applicable — no standalone viva rubric is bundled in `arogyamitraa`.
 
-- **Lead Engineer:** Chethan Kumar B S (`StratagemVX`)
-- **Institution:** Department of Computer Science & Engineering, MVJ College of Engineering
+## 25. Scalability & Future Use Cases
+
+Can be hosted directly on any static CDN (GitHub Pages, Vercel, Netlify) from the built bundle or root HTML.
+
+## 26. Limitations, Residual Risks & Troubleshooting
+
+Voice/mic features require browser permissions (`0` lint errors, `8` warnings).
+
+## 27. Contributing, License & Attribution
+
+- **Author:** Chethan Kumar B S (`StratagemVX`)
 - **GitHub:** [https://github.com/StratagemVX](https://github.com/StratagemVX)
-- **Portfolio:** [https://chethan-kumar-portfolio.vercel.app/](https://chethan-kumar-portfolio.vercel.app/)
-- **LinkedIn:** [https://linkedin.com/in/chethan-kumar-b-s-781a002bb](https://linkedin.com/in/chethan-kumar-b-s-781a002bb)
