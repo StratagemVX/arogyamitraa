@@ -149,7 +149,7 @@ npm run preview
 
 ## 21. Testing & Measured Performance Results
 
-`npm ci` pass; `npm run build` pass (`17.42s`); `npm test` pass (`1/1`); `npm run lint` fail (pre-existing `5` errors); Playwright `1440px` & `390px` pass (`0` overflow; mic/TTS browser permission console logs in headless mode).
+`npm ci` pass; `npm run lint` pass (`0` errors, `8` warnings); `npm run build` pass (`8.26s`); `npm test` pass (`1/1`); Playwright `1440px` & `390px` pass (`0` overflow; mic/TTS browser permission console logs in headless mode).
 
 ## 22. Baseline Comparison
 
@@ -171,7 +171,7 @@ Can be hosted directly on any static CDN (GitHub Pages, Vercel, Netlify) from th
 
 ## 26. Limitations, Residual Risks & Troubleshooting
 
-Pre-existing ESLint errors; voice/mic features require browser permissions.
+Voice/mic features require browser permissions (`0` lint errors, `8` warnings).
 
 ## 27. Contributing, License & Attribution
 
